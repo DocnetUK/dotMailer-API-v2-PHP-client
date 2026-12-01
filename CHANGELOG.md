@@ -1,4 +1,6 @@
-# Unreleased
+# v1.1.5
+
+**Dec 01, 2026**
 
 - Fix contact custom-field, data-field default and campaign ROI values on PHP 8 by
   replacing the reserved `Mixed` class name with `MixedValue`. Retain the legacy
