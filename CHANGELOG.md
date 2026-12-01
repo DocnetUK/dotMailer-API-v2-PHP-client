@@ -1,3 +1,11 @@
+# Unreleased
+
+- Fix contact custom-field, data-field default and campaign ROI values on PHP 8 by
+  replacing the reserved `Mixed` class name with `MixedValue`. Retain the legacy
+  class alias on PHP versions before 8.
+- Preserve the existing PHP 5.3-compatible interface signatures without PHP 8.1+
+  return-type deprecations when building contacts or creating the API container.
+
 # v1.1.3
 
 **Jul 01, 2016**

@@ -132,21 +132,25 @@ final class Container implements IContainer
      * ========== ArrayAccess ==========
      */
 
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         return isset($this->credentials[$offset]);
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return $this->getAnything($offset);
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         throw new Exception('Values are read-only.');
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         throw new Exception('Values are read-only.');
@@ -156,26 +160,31 @@ final class Container implements IContainer
      * ========== Iterator ==========
      */
 
+    #[\ReturnTypeWillChange]
     public function current()
     {
         return $this->getAnything($this->key());
     }
 
+    #[\ReturnTypeWillChange]
     public function key()
     {
         return key($this->credentials);
     }
 
+    #[\ReturnTypeWillChange]
     public function next()
     {
         next($this->credentials);
     }
 
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         reset($this->credentials);
     }
 
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         return isset($this->credentials[$this->key()]);
