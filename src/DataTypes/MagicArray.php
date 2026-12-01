@@ -117,6 +117,7 @@ abstract class MagicArray implements \ArrayAccess, \Iterator, IDataType
      * ========== ArrayAccess ==========
      */
 
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         $offset = $this->convertOffset($offset);
@@ -124,6 +125,7 @@ abstract class MagicArray implements \ArrayAccess, \Iterator, IDataType
         return isset($this->data[$offset]);
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         $offset = $this->convertOffset($offset);
@@ -131,6 +133,7 @@ abstract class MagicArray implements \ArrayAccess, \Iterator, IDataType
         return $this->data[$offset];
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         $offset = $this->convertOffset($offset);
@@ -142,6 +145,7 @@ abstract class MagicArray implements \ArrayAccess, \Iterator, IDataType
         }
     }
 
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         $offset = $this->convertOffset($offset);
@@ -154,26 +158,31 @@ abstract class MagicArray implements \ArrayAccess, \Iterator, IDataType
      * ========== Iterator ==========
      */
 
+    #[\ReturnTypeWillChange]
     public function current()
     {
         return current($this->data);
     }
 
+    #[\ReturnTypeWillChange]
     public function key()
     {
         return key($this->data);
     }
 
+    #[\ReturnTypeWillChange]
     public function next()
     {
         next($this->data);
     }
 
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         reset($this->data);
     }
 
+    #[\ReturnTypeWillChange]
     public function valid()
     {
         return isset($this->data[$this->key()]);
